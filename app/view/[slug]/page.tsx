@@ -28,9 +28,9 @@ const page = () => {
         setLoading(true);
         try {
             const response = await axios.delete(`/api/posts/${slug}`);
-            toast(response.data?.message)
+            toast.success(response.data?.message)
         } catch (err: any) {
-            toast(err.response.data.message)
+            toast.error(err.response.data.message)
         } finally {
             setLoading(false);
         }
@@ -50,7 +50,7 @@ const page = () => {
             // const formattedDate = parsedData.format("MMM DD, YYYY");
             // setPostData({ ...postData, createdAt: formattedDate });
         } catch (err: any) {
-            toast(err.response.data.message)
+            toast.error(err.response.data.message)
         } finally {
             setLoading(false);
         }

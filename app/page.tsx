@@ -4,7 +4,7 @@ import CardComp from "@/components/Card"
 import { IPostData } from "@/types/types";
 import axios from "axios"
 import { useEffect, useState } from "react"
-import { toast } from "sonner";
+import { toast } from "react-hot-toast";
 
 const Home = () => {
 
@@ -18,7 +18,7 @@ const Home = () => {
       setAllPostData(response.data?.data);
 
     } catch (err: any) {
-      toast(err.response.data.message)
+      toast.error(err.response.data.message)
     } finally {
       setLoading(false);
     }
@@ -29,7 +29,7 @@ const Home = () => {
   }, [])
 
   return (
-    <div className="p-4 gap-4 flex flex-wrap justify-center items-center min-h-screen max-w-screen">
+    <div className="p-4 gap-4 flex flex-wrap justify-center items-start mt-4 min-h-screen max-w-screen">
       {loading ? <span className="loading loading-ball loading-xl"></span> : (allPostData.map((post) => (
         <CardComp key={post.title} slug={post.slug} title={post.title} content={post.content} createdAt={post.createdAt} />
       )))}

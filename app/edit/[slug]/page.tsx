@@ -25,10 +25,10 @@ const page = () => {
         console.log(content);
         try {
             const response = await axios.put(`/api/posts/${slug}`, { title, content });
-            toast(response.data.message);
+            toast.success(response.data.message);
 
         } catch (err: any) {
-            toast(err.response.data.message);
+            toast.error(err.response.data.message);
         } finally {
             setLoading(false);
         }
@@ -42,7 +42,7 @@ const page = () => {
             setContent(response.data?.data.content);
 
         } catch (err: any) {
-            toast(err.response.data.message)
+            toast.error(err.response.data.message)
         } finally {
             setLoading(false);
         }

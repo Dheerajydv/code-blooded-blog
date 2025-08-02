@@ -22,10 +22,11 @@ const page = () => {
 
         try {
             const response = await axios.post("/api/posts/create", { title, content });
-            toast(response.data.message);
+            toast.success(response.data.message);
+            toast.success("Post Created Sucessfully")
 
         } catch (err: any) {
-            toast(err.response.data.message);
+            toast.error(err.response.data.message);
         } finally {
             setLoading(false);
         }
