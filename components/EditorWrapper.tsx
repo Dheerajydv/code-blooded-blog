@@ -37,12 +37,12 @@ const EditorWrapper = ({ title, setTitle, content, setContent, slug, setSlug }: 
     return (
         <div className="w-full h-full flex flex-col">
             <label htmlFor="title">Title</label>
-            <Input id="title" type="text" placeholder="Title" value={title} onChange={
+            <input id="title" type="text" placeholder="Title" className="input" value={title} onChange={
                 (e) => { setTitle(e.target.value) }
             }
             />
             <label htmlFor="slug">Slug</label>
-            <Input id="slug" type="text" placeholder="Slug: Auto Generated" value={frontSlug} readOnly />
+            <input id="slug" type="text" placeholder="Slug: Auto Generated" className="input" value={frontSlug} readOnly />
             <label htmlFor="content">Content</label>
             <TinyMCE content={content} setContent={setContent} />
         </div>

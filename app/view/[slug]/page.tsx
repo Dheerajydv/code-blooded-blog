@@ -69,7 +69,7 @@ const page = () => {
 
     return (
         <div className="flex flex-col min-h-screen w-screen p-4">
-            {loading ? "Loading...." : (
+            {loading ? <span className="loading loading-ball loading-xl"></span> : (
                 <>
                     <h1 className="text-5xl font-extrabold text-center">{postData.title}</h1>
                     <div className="flex justify-between items-center">
@@ -77,8 +77,8 @@ const page = () => {
                         {
                             isLogin &&
                             <div className="flex flex-wrap items-center gap-2 md:flex-row">
-                                <Button className="cursor-pointer" onClick={handleEditPost} >Edit</Button>
-                                <Button className="cursor-pointer" onClick={handleDeletePost} variant="destructive">Delete</Button>
+                                <button className="cursor-pointer btn btn-primary" onClick={handleEditPost} >Edit</button>
+                                <button className="cursor-pointer btn btn-error" onClick={handleDeletePost}>Delete</button>
                             </div>
                         }
                     </div>

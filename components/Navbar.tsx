@@ -4,17 +4,14 @@ import { redirect } from "next/navigation"
 import { Button } from "./ui/button"
 import { useEffect, useState } from "react"
 import { signOut, useSession } from "next-auth/react"
+import ThemeController from "./ThemeController"
+import SearchBar from "./SearchBar"
 
 const Navbar = () => {
     const session = useSession();
 
     //states
     const [isLogin, setIsLogin] = useState(false);
-
-    //handle functions
-    const handleHome = () => {
-        redirect("/")
-    }
 
     const handleCreateNewPost = () => {
         redirect("/create");
@@ -38,26 +35,42 @@ const Navbar = () => {
     }, [handleLogout, handleSignIn])
 
     return (
-        <div className="max-w-screen min-h-20 p-2 lg:flex md:flex bg-black justify-between px-4">
-            <div className="flex flex-wrap items-center gap-2 md:flex-row">
-                <Button onClick={handleHome}>Home</Button>
+        <div className="navbar bg-base-100 shadow-sm">
+            <div className="flex-1">
+                <a href="/" className="btn btn-ghost text-xl">BLOG APP</a>
             </div>
-            <div className="text-2xl md:text-4xl lg:text-5xl italic font-extrabold  text-white flex items-center">
-                BLOG APP
-            </div>
-            <div className="w-1/6 flex pl-2 justify-around items-center">
-                {isLogin ? <>
-                    <div className="flex p-1 flex-wrap items-center gap-2 md:flex-row">
-                        <Button onClick={handleCreateNewPost}>Create</Button>
+            <div className="flex gap-2">
+                <div>
+                    <SearchBar />
+                </div>
+                <div tabIndex={0} role="button" onClick={handleCreateNewPost} className="btn ml-6 btn-primary btn-circle avatar">
+                    +
+                </div>
+                <div className="dropdown dropdown-end">
+                    <div tabIndex={0} role="button" className="btn btn-ghost btn-circle avatar">
+                        <div className="w-10 rounded-full">
+                            <img
+                                alt="Tailwind CSS Navbar component"
+                                src="https://img.daisyui.com/images/stock/photo-1534528741775-53994a69daeb.webp" />
+                        </div>
                     </div>
-                    <div className="flex flex-wrap items-center gap-2 md:flex-row">
-                        <Button variant="destructive" onClick={handleLogout}>Logout</Button>
-                    </div>
-                </> : <>
-                    <div className="flex flex-wrap items-center gap-2 md:flex-row">
-                        <Button onClick={handleSignIn}>SignIn</Button>
-                    </div>
-                </>}
+                    <ul
+                        tabIndex={0}
+                        className="menu menu-sm dropdown-content bg-base-100 rounded-box z-1 mt-3 w-52 p-2 shadow">
+                        {
+                            isLogin ? <>
+                                <li><a onClick={handleCreateNewPost}>Create</a></li>
+                                <li><a onClick={handleLogout}>Logout</a></li>
+                                <ThemeController />
+                            </>
+                                :
+                                <>
+                                    <li><a onClick={handleSignIn}>SignIn</a></li>
+                                    <ThemeController />
+                                </>
+                        }
+                    </ul>
+                </div>
             </div>
         </div>
     )

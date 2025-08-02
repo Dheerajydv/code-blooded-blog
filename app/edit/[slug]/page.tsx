@@ -55,7 +55,7 @@ const page = () => {
 
     return (
         <div className="h-screen w-screen p-4">
-            {loading ? "Editing Post......" :
+            {loading ? <span className="loading loading-ball loading-xl"></span> :
                 <div className="flex flex-col h-full">
                     <div className="min-h-3/4">
                         <EditorWrapper title={title} setTitle={setTitle} content={content} setContent={setContent} slug={slugValue} setSlug={setSlugValue} />

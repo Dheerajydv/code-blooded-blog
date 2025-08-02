@@ -29,8 +29,8 @@ const Home = () => {
   }, [])
 
   return (
-    <div className="p-4 gap-4 flex flex-wrap min-h-screen max-w-screen">
-      {loading ? "Loading Posts......." : (allPostData.map((post) => (
+    <div className="p-4 gap-4 flex flex-wrap justify-center items-center min-h-screen max-w-screen">
+      {loading ? <span className="loading loading-ball loading-xl"></span> : (allPostData.map((post) => (
         <CardComp key={post.title} slug={post.slug} title={post.title} content={post.content} createdAt={post.createdAt} />
       )))}
     </div>
